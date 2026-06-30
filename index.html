@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Fiel - O Maior Blog do Corinthians</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap');
+
+        /* RESET E PLANO DE FUNDO PREMIUM */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            /* Fundo sutil com padrão de grade moderno */
+            background-image: 
+                linear-gradient(rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.92)),
+                url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');
+            background-attachment: fixed;
+            background-size: cover;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* BARRA DE NAVEGAÇÃO COMPLETA */
+        nav {
+            background-color: #000000;
+            border-bottom: 2px solid #222;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        nav .logo span { color: #cc0000; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #ffffff;
+        }
+
+        /* HERO HEADER IMPACTANTE */
+        header {
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #000;
+        }
+
+        header .banner-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(35%) contrast(110%);
+        }
+
+        header .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        header p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        /* ESTRUTURA EM DUAS COLUNAS (PORTAL DE NOTÍCIAS) */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* COLUNA DOS POSTS */
+        .feed { display: flex; flex-direction: column; gap: 40px; }
+
+        article {
+            background: #121212;
+            border: 1px solid #222;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        article:hover {
+            border-color: #444;
+            transform: translateY(-4px);
+        }
+
+        /* CONTAINER COM CORTE PERFEITO E ZOOM NA FOTO */
+        .img-container {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        article:hover .img-container img {
+            transform: scale(1.04);
+        }
+
+        /* CONTEÚDO INTERNO DO POST */
+        .post-body { padding: 30px; }
+
+        .badge {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            font-weight: 900;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .badge.historia { background: #cc0000; color: #fff; }
+
+        article h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .meta {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        article p {
+            color: #b3b3b3;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* COLUNA LATERAL (SIDEBAR) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .widget {
+            background: #121212;
+            border: 1px solid #222;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .widget h3 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-post {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+        }
+        .sidebar-post:last-child { border: none; margin: 0; padding: 0; }
+
+        .sidebar-post a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .sidebar-post a:hover { color: #aaa; }
+
+        .sidebar-post span {
+            display: block;
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* RODAPÉ PREMIUM */
+        footer {
+            background-color: #000000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 100px;
+        }
+
+        footer p {
+            color: #555;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PORTAL<span>FIEL</span></div>
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">Notícias</a></li>
+            <li><a href="#">História</a></li>
+            <li><a href="#">Arena</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiZzzx9jFbeeiW0JiaJlKD8OzBmagW7dXOPGJi87rrvg&s=10" alt="Mosaico Corinthians" class="banner-img">
+        <div class="header-content">
+            <h1>O Canto da Fiel</h1>
+            <p>A cobertura mais completa sobre o Sport Club Corinthians Paulista</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="feed">
+            <article>
+                <div class="img-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQANIpcDECUNSradp3_BK0taawQ3NnmbT8zGrimkfouVQ&s=10" alt="Manto Sagrado">
+                </div>
+                <div class="post-body">
+                    <span class="badge">Manto Alvinegro</span>
+                    <h2>A Mística da Camisa Branca e Preta</h2>
+                    <div class="meta">30 DE JUNHO DE 2026 • POR TIAGO SILVA</div>
+                    <p>Não é apenas futebol. O uniforme do Corinthians carrega o peso de uma história fundada por operários no Bom Retiro. Analisamos como a tradição do preto e branco se tornou a armadura mais temida do futebol sul-americano.</p>
+                </div>
+            </article>
+
+            <article>
+                <div class="img-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOcbWAVWbu2mnh21vHeE7vNPdGKpkh-Vryx8jrSViy9g&s=10" alt="Cássio Defesa">
+                </div>
+                <div class="post-body">
+                    <span class="badge historia">Especial 2012</span>
+                    <h2>O Dia em que o Mundo Parou em Preto e Branco</h2>
+                    <div class="meta">28 DE JUNHO DE 2026 • POR MAURÍCIO JÚNIOR</div>
+                    <p>Relembre a histórica jornada em Yokohama. Da defesa milagrosa nas quartas de final até o cabeceio fatal que derrubou o Chelsea na grande decisão mundial. Um feito eterno na memória de trinta milhões de loucos.</p>
+                </div>
+            </article>
+        </div>
+
+        <aside>
+            <div class="widget">
+                <h3>Mais Lidas do Dia</h3>
+                <div class="sidebar-post">
+                    <a href="#">Provável escalação para o clássico de domingo</a>
+                    <span>Há 2 horas</span>
+                </div>
+                <div class="sidebar-post">
+                    <a href="#">Neo Química Arena prepara mosaico inédito</a>
+                    <span>Há 5 horas</span>
+                </div>
+                <div class="sidebar-post">
+                    <a href="#">Cria da base assina primeiro contrato profissional</a>
+                    <span>Há 1 dia</span>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Sobre o Blog</h3>
+                <p style="font-size: 0.9rem; color: #888;">Um espaço feito de torcedor para torcedor, cobrindo o dia a dia do Timão com paixão, seriedade e a força da bancada.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>Vai Corinthians! © 2026 • Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
