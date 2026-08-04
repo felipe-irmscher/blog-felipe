@@ -7,13 +7,11 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap');
 
-        /* RESET E PLANO DE FUNDO PREMIUM */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: #0a0a0a;
-            /* Fundo sutil com padrão de grade moderno */
             background-image: 
                 linear-gradient(rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.92)),
                 url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');
@@ -23,7 +21,6 @@
             overflow-x: hidden;
         }
 
-        /* BARRA DE NAVEGAÇÃO COMPLETA */
         nav {
             background-color: #000000;
             border-bottom: 2px solid #222;
@@ -63,7 +60,6 @@
             color: #ffffff;
         }
 
-        /* HERO HEADER IMPACTANTE */
         header {
             position: relative;
             height: 450px;
@@ -106,7 +102,6 @@
             font-weight: 500;
         }
 
-        /* ESTRUTURA EM DUAS COLUNAS (PORTAL DE NOTÍCIAS) */
         .container {
             max-width: 1200px;
             margin: 50px auto;
@@ -116,7 +111,6 @@
             gap: 40px;
         }
 
-        /* COLUNA DOS POSTS */
         .feed { display: flex; flex-direction: column; gap: 40px; }
 
         article {
@@ -133,7 +127,6 @@
             transform: translateY(-4px);
         }
 
-        /* CONTAINER COM CORTE PERFEITO E ZOOM NA FOTO */
         .img-container {
             width: 100%;
             height: 380px;
@@ -152,7 +145,6 @@
             transform: scale(1.04);
         }
 
-        /* CONTEÚDO INTERNO DO POST */
         .post-body { padding: 30px; }
 
         .badge {
@@ -190,7 +182,184 @@
             line-height: 1.7;
         }
 
-        /* COLUNA LATERAL (SIDEBAR) */
+        /* ===== BOTÃO DE LIKE ===== */
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #1e1e1e;
+        }
+
+        .like-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #888;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .like-btn:hover {
+            background: #1f1f1f;
+            border-color: #cc0000;
+            color: #ccc;
+            transform: scale(1.03);
+        }
+
+        .like-btn:active {
+            transform: scale(0.95);
+        }
+
+        .like-btn.liked {
+            background: rgba(204, 0, 0, 0.12);
+            border-color: #cc0000;
+            color: #cc0000;
+        }
+
+        .like-btn .heart-icon {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .like-btn:hover .heart-icon {
+            transform: scale(1.15);
+        }
+
+        .like-btn.liked .heart-icon {
+            transform: scale(1.2);
+            animation: heartPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .like-btn .heart-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: fill 0.3s ease;
+        }
+
+        .like-btn.liked .heart-icon svg {
+            fill: #cc0000;
+            stroke: #cc0000;
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(1.2); }
+            30% { transform: scale(1.5); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* Partículas de coração ao curtir */
+        .like-btn .particles {
+            position: absolute;
+            top: 50%;
+            left: 24px;
+            pointer-events: none;
+        }
+
+        .like-btn .particles span {
+            position: absolute;
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cc0000;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .like-btn.liked .particles span {
+            animation: particleBurst 0.6s ease-out forwards;
+        }
+
+        .like-btn .particles span:nth-child(1) { animation-delay: 0s; }
+        .like-btn .particles span:nth-child(2) { animation-delay: 0.05s; }
+        .like-btn .particles span:nth-child(3) { animation-delay: 0.1s; }
+        .like-btn .particles span:nth-child(4) { animation-delay: 0.15s; }
+        .like-btn .particles span:nth-child(5) { animation-delay: 0.08s; }
+        .like-btn .particles span:nth-child(6) { animation-delay: 0.12s; }
+
+        @keyframes particleBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .like-btn .particles span:nth-child(1) { --tx: -18px; --ty: -14px; }
+        .like-btn .particles span:nth-child(2) { --tx: 14px; --ty: -18px; }
+        .like-btn .particles span:nth-child(3) { --tx: -22px; --ty: 6px; }
+        .like-btn .particles span:nth-child(4) { --tx: 20px; --ty: 10px; }
+        .like-btn .particles span:nth-child(5) { --tx: 0px; --ty: -24px; }
+        .like-btn .particles span:nth-child(6) { --tx: -10px; --ty: -20px; }
+
+        .like-count {
+            font-variant-numeric: tabular-nums;
+            min-width: 20px;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .like-count.bump {
+            animation: countBump 0.3s ease;
+        }
+
+        @keyframes countBump {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        /* Toast de confirmação */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1a1a1a;
+            border: 1px solid #cc0000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 14px 28px;
+            border-radius: 50px;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== FIM BOTÃO DE LIKE ===== */
+
         aside {
             display: flex;
             flex-direction: column;
@@ -236,7 +405,6 @@
             margin-top: 5px;
         }
 
-        /* RODAPÉ PREMIUM */
         footer {
             background-color: #000000;
             padding: 40px 20px;
@@ -249,6 +417,16 @@
             color: #555;
             font-size: 0.9rem;
             font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.75rem; }
+            header h1 { font-size: 2.5rem; }
+            .container { grid-template-columns: 1fr; }
+            article h2 { font-size: 1.6rem; }
+            .img-container { height: 250px; }
         }
     </style>
 </head>
@@ -284,6 +462,18 @@
                     <h2>A Mística da Camisa Branca e Preta</h2>
                     <div class="meta">30 DE JUNHO DE 2026 • POR TIAGO SILVA</div>
                     <p>Não é apenas futebol. O uniforme do Corinthians carrega o peso de uma história fundada por operários no Bom Retiro. Analisamos como a tradição do preto e branco se tornou a armadura mais temida do futebol sul-americano.</p>
+                    <div class="post-actions">
+                        <button class="like-btn" data-likes="247" data-post="manto">
+                            <span class="particles">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </span>
+                            <span class="heart-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </span>
+                            <span class="like-count">247</span>
+                        </button>
+                    </div>
                 </div>
             </article>
 
@@ -296,6 +486,18 @@
                     <h2>O Dia em que o Mundo Parou em Preto e Branco</h2>
                     <div class="meta">28 DE JUNHO DE 2026 • POR MAURÍCIO JÚNIOR</div>
                     <p>Relembre a histórica jornada em Yokohama. Da defesa milagrosa nas quartas de final até o cabeceio fatal que derrubou o Chelsea na grande decisão mundial. Um feito eterno na memória de trinta milhões de loucos.</p>
+                    <div class="post-actions">
+                        <button class="like-btn" data-likes="531" data-post="yokohama">
+                            <span class="particles">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </span>
+                            <span class="heart-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </span>
+                            <span class="like-count">531</span>
+                        </button>
+                    </div>
                 </div>
             </article>
         </div>
@@ -322,12 +524,83 @@
                 <p style="font-size: 0.9rem; color: #888;">Um espaço feito de torcedor para torcedor, cobrindo o dia a dia do Timão com paixão, seriedade e a força da bancada.</p>
             </div>
         </aside>
-
     </div>
+
+    <div class="toast" id="toast"></div>
 
     <footer>
         <p>Vai Corinthians! © 2026 • Todos os direitos reservados.</p>
     </footer>
 
+    <script>
+        const likeButtons = document.querySelectorAll('.like-btn');
+        const toast = document.getElementById('toast');
+
+        function loadLikedState() {
+            const saved = JSON.parse(localStorage.getItem('portalFiel_likes') || '{}');
+            likeButtons.forEach(btn => {
+                const post = btn.dataset.post;
+                if (saved[post]) {
+                    btn.classList.add('liked');
+                    btn.dataset.likes = saved[post].count;
+                    btn.querySelector('.like-count').textContent = saved[post].count;
+                }
+            });
+        }
+
+        function saveLikeState(post, count) {
+            const saved = JSON.parse(localStorage.getItem('portalFiel_likes') || '{}');
+            saved[post] = { count: count };
+            localStorage.setItem('portalFiel_likes', JSON.stringify(saved));
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        function resetParticles(btn) {
+            const particles = btn.querySelectorAll('.particles span');
+            particles.forEach(p => {
+                p.style.animation = 'none';
+                p.offsetHeight;
+                p.style.animation = '';
+            });
+        }
+
+        likeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const isLiked = btn.classList.contains('liked');
+                let count = parseInt(btn.dataset.likes);
+                const countEl = btn.querySelector('.like-count');
+
+                if (isLiked) {
+                    btn.classList.remove('liked');
+                    count--;
+                    showToast('Like removido');
+                } else {
+                    btn.classList.add('liked');
+                    count++;
+                    resetParticles(btn);
+                    showToast('Curtiu! Vai Corinthians! ❤️');
+                }
+
+                btn.dataset.likes = count;
+                countEl.textContent = count;
+
+                countEl.classList.remove('bump');
+                countEl.offsetHeight;
+                countEl.classList.add('bump');
+
+                saveLikeState(btn.dataset.post, count);
+            });
+        });
+
+        loadLikedState();
+    </script>
 </body>
 </html>
